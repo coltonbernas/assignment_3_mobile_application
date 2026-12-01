@@ -96,7 +96,7 @@ class DatabaseHelper {
 
   Future<Database> get database async {
     if (_database != null) return _database!;
-    _database = await _initDB('food_2_go.db');
+    _database = await _initDB('don_cherrys.db');
     return _database!;
   }
 
@@ -145,30 +145,30 @@ class DatabaseHelper {
       )
     ''');
 
-    // Seed 22 food items (Feature #1)
+    // Seed 22 Don Cherry's Sports Grill themed food items
     final List<Map<String, dynamic>> initialItems = [
-      {'name': 'Cheeseburger', 'price': 8.99, 'category': 'Burgers'},
-      {'name': 'Pepperoni Pizza', 'price': 14.99, 'category': 'Pizza'},
-      {'name': 'Crispy Chicken Tacos', 'price': 10.49, 'category': 'Mexican'},
-      {'name': 'California Sushi Roll', 'price': 12.99, 'category': 'Sushi'},
-      {'name': 'Classic Caesar Salad', 'price': 7.99, 'category': 'Salads'},
-      {'name': 'Creamy Fettuccine Alfredo', 'price': 13.50, 'category': 'Pasta'},
-      {'name': 'BBQ Pork Ribs', 'price': 18.99, 'category': 'Grill'},
-      {'name': 'Spicy Buffalo Wings', 'price': 9.99, 'category': 'Appetizers'},
-      {'name': 'Margherita Pizza', 'price': 12.99, 'category': 'Pizza'},
-      {'name': 'Double Bacon Burger', 'price': 11.49, 'category': 'Burgers'},
-      {'name': 'Loaded Nachos Supreme', 'price': 8.50, 'category': 'Mexican'},
-      {'name': 'Teriyaki Chicken Bowl', 'price': 11.99, 'category': 'Bowls'},
-      {'name': 'Garlic Butter Shrimp Pasta', 'price': 15.49, 'category': 'Pasta'},
-      {'name': 'Veggie Delight Wrap', 'price': 7.49, 'category': 'Wraps'},
-      {'name': 'Iced Caramel Macchiato', 'price': 4.99, 'category': 'Beverages'},
-      {'name': 'Fresh Strawberry Smoothie', 'price': 5.50, 'category': 'Beverages'},
-      {'name': 'Classic Chocolate Brownie', 'price': 4.50, 'category': 'Desserts'},
-      {'name': 'New York Cheesecake', 'price': 6.50, 'category': 'Desserts'},
-      {'name': 'French Fries with Dip', 'price': 4.25, 'category': 'Sides'},
-      {'name': 'Onion Rings Basket', 'price': 4.99, 'category': 'Sides'},
-      {'name': 'Grilled Salmon Fillet', 'price': 16.99, 'category': 'Seafood'},
-      {'name': 'Beef Burrito Supreme', 'price': 10.99, 'category': 'Mexican'},
+      {'name': 'Grapes Signature Bacon Burger', 'price': 14.99, 'category': 'Burgers'},
+      {'name': 'Penalty Box Loaded Poutine', 'price': 10.99, 'category': 'Appetizers'},
+      {'name': "Coach's Buffalo Wings (12pc)", 'price': 16.50, 'category': 'Wings'},
+      {'name': 'Hat Trick Pepperoni Pizza', 'price': 17.99, 'category': 'Pizza'},
+      {'name': 'Blue Line Crispy Chicken Tacos', 'price': 13.49, 'category': 'Mexican'},
+      {'name': 'Rookie Slider Combo (3pcs)', 'price': 12.99, 'category': 'Burgers'},
+      {'name': 'Stanley Cup Steak Sandwich', 'price': 21.99, 'category': 'Grill'},
+      {'name': 'Overtime Onion Rings Basket', 'price': 8.99, 'category': 'Sides'},
+      {'name': 'Classic Caesar Salad', 'price': 11.99, 'category': 'Salads'},
+      {'name': 'Zamboni Garlic Shrimp Pasta', 'price': 18.50, 'category': 'Pasta'},
+      {'name': 'Enforcer Double Bacon Burger', 'price': 16.49, 'category': 'Burgers'},
+      {'name': 'Ice Rink Loaded Nachos', 'price': 15.99, 'category': 'Appetizers'},
+      {'name': 'Puck Drop Teriyaki Chicken Bowl', 'price': 14.99, 'category': 'Bowls'},
+      {'name': 'Checkers Veggie Wrap', 'price': 11.49, 'category': 'Wraps'},
+      {'name': "Coach's Draft Beer (Pint)", 'price': 7.50, 'category': 'Beverages'},
+      {'name': 'Hockey Night Strawberry Smoothie', 'price': 6.99, 'category': 'Beverages'},
+      {'name': 'Grapes Chocolate Lava Brownie', 'price': 8.50, 'category': 'Desserts'},
+      {'name': 'Playoff New York Cheesecake', 'price': 9.25, 'category': 'Desserts'},
+      {'name': 'Golden Jet Crispy Fries', 'price': 7.99, 'category': 'Sides'},
+      {'name': 'MVP Grilled Salmon Fillet', 'price': 22.99, 'category': 'Seafood'},
+      {'name': 'All-Star Beef Burrito Supreme', 'price': 13.99, 'category': 'Mexican'},
+      {'name': 'Referee Jalapeno Poppers', 'price': 9.99, 'category': 'Appetizers'},
     ];
 
     for (var item in initialItems) {

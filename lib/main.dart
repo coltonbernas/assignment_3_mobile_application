@@ -11,9 +11,35 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Food 2 Go',
+      title: "Don Cherry's Sports Grill",
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepOrange),
+        brightness: Brightness.dark,
+        colorScheme: ColorScheme.dark(
+          primary: Colors.red.shade600,
+          onPrimary: Colors.white,
+          secondary: Colors.redAccent,
+          surface: const Color(0xFF121212),
+        ),
+        scaffoldBackgroundColor: Colors.black,
+        cardColor: const Color(0xFF1E1E1E),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Colors.black,
+          foregroundColor: Colors.red,
+          elevation: 4,
+        ),
+        navigationBarTheme: NavigationBarThemeData(
+          backgroundColor: Colors.black,
+          indicatorColor: Colors.red.shade900,
+          labelTextStyle: WidgetStateProperty.all(
+            const TextStyle(color: Colors.white70, fontWeight: FontWeight.bold),
+          ),
+          iconTheme: WidgetStateProperty.resolveWith((states) {
+            if (states.contains(WidgetState.selected)) {
+              return const IconThemeData(color: Colors.white);
+            }
+            return const IconThemeData(color: Colors.redAccent);
+          }),
+        ),
         useMaterial3: true,
       ),
       home: const HomeScreen(),
@@ -50,16 +76,16 @@ class _HomeScreenState extends State<HomeScreen> {
         },
         destinations: const [
           NavigationDestination(
-            icon: Icon(Icons.restaurant_menu),
-            label: 'Menu & CRUD',
+            icon: Icon(Icons.sports_hockey),
+            label: 'Locker Menu',
           ),
           NavigationDestination(
-            icon: Icon(Icons.add_shopping_cart),
-            label: 'Order Planner',
+            icon: Icon(Icons.calculate),
+            label: 'Game Plan',
           ),
           NavigationDestination(
-            icon: Icon(Icons.history),
-            label: 'Saved Plans (#4)',
+            icon: Icon(Icons.history_edu),
+            label: 'Saved Matchups',
           ),
         ],
       ),
@@ -98,31 +124,36 @@ class _FoodMenuScreenState extends State<FoodMenuScreen> {
     showDialog(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: Text(item == null ? 'Add New Food Item' : 'Edit Food Item'),
+        backgroundColor: const Color(0xFF1E1E1E),
+        title: Text(item == null ? 'Add Hockey Menu Item' : 'Edit Menu Item', style: const TextStyle(color: Colors.redAccent)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             TextField(
               controller: nameController,
-              decoration: const InputDecoration(labelText: 'Item Name'),
+              decoration: const InputDecoration(labelText: 'Item Name', labelStyle: TextStyle(color: Colors.white70)),
+              style: const TextStyle(color: Colors.white),
             ),
             TextField(
               controller: priceController,
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
-              decoration: const InputDecoration(labelText: 'Price (\$)'),
+              decoration: const InputDecoration(labelText: 'Price (\$)', labelStyle: TextStyle(color: Colors.white70)),
+              style: const TextStyle(color: Colors.white),
             ),
             TextField(
               controller: categoryController,
-              decoration: const InputDecoration(labelText: 'Category'),
+              decoration: const InputDecoration(labelText: 'Category', labelStyle: TextStyle(color: Colors.white70)),
+              style: const TextStyle(color: Colors.white),
             ),
           ],
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('Cancel'),
+            child: const Text('Cancel', style: TextStyle(color: Colors.grey)),
           ),
           ElevatedButton(
+            style: ElevatedButton.styleFrom(backgroundColor: Colors.red.shade800, foregroundColor: Colors.white),
             onPressed: () async {
               final name = nameController.text.trim();
               final price = double.tryParse(priceController.text.trim()) ?? 0.0;
@@ -159,12 +190,11 @@ class _FoodMenuScreenState extends State<FoodMenuScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        title: const Text('Food 2 Go - Menu & CRUD'),
+        title: const Text("Don Cherry's Sports Grill - Menu"),
         actions: [
           IconButton(
-            icon: const Icon(Icons.add),
-            tooltip: 'Add Food Item',
+            icon: const Icon(Icons.add, color: Colors.redAccent),
+            tooltip: 'Add Menu Item',
             onPressed: () => _showFoodDialog(),
           ),
         ],
@@ -173,7 +203,7 @@ class _FoodMenuScreenState extends State<FoodMenuScreen> {
         future: _foodItemsFuture,
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(child: CircularProgressIndicator());
+            return const Center(child: CircularProgressIndicator(color: Colors.red));
           } else if (snapshot.hasError) {
             return Center(child: Text('Error: ${snapshot.error}'));
           } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
@@ -190,14 +220,14 @@ class _FoodMenuScreenState extends State<FoodMenuScreen> {
                 margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 child: ListTile(
                   leading: CircleAvatar(
-                    backgroundColor: Colors.deepOrange.shade100,
-                    child: const Icon(Icons.fastfood, color: Colors.deepOrange),
+                    backgroundColor: Colors.red.shade900,
+                    child: const Icon(Icons.sports_bar, color: Colors.white),
                   ),
                   title: Text(
                     item.name,
-                    style: const TextStyle(fontWeight: FontWeight.bold),
+                    style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
                   ),
-                  subtitle: Text('Category: ${item.category}'),
+                  subtitle: Text('Category: ${item.category}', style: const TextStyle(color: Colors.white70)),
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -206,15 +236,15 @@ class _FoodMenuScreenState extends State<FoodMenuScreen> {
                         style: const TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 16,
-                          color: Colors.green,
+                          color: Colors.greenAccent,
                         ),
                       ),
                       IconButton(
-                        icon: const Icon(Icons.edit, size: 20, color: Colors.blue),
+                        icon: const Icon(Icons.edit, size: 20, color: Colors.blueAccent),
                         onPressed: () => _showFoodDialog(item: item),
                       ),
                       IconButton(
-                        icon: const Icon(Icons.delete, size: 20, color: Colors.red),
+                        icon: const Icon(Icons.delete, size: 20, color: Colors.redAccent),
                         onPressed: () => _deleteItem(item.id!),
                       ),
                     ],
@@ -274,6 +304,19 @@ class _OrderPlannerScreenState extends State<OrderPlannerScreen> {
       initialDate: _selectedDate,
       firstDate: DateTime(2025),
       lastDate: DateTime(2030),
+      builder: (context, child) {
+        return Theme(
+          data: ThemeData.dark().copyWith(
+            colorScheme: ColorScheme.dark(
+              primary: Colors.red.shade800,
+              onPrimary: Colors.white,
+              surface: const Color(0xFF1E1E1E),
+              onSurface: Colors.white,
+            ),
+          ),
+          child: child!,
+        );
+      },
     );
     if (picked != null) {
       setState(() {
@@ -286,14 +329,14 @@ class _OrderPlannerScreenState extends State<OrderPlannerScreen> {
     final targetCost = double.tryParse(_targetCostController.text.trim()) ?? 0.0;
     if (targetCost <= 0) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please enter a valid target cost per day.')),
+        const SnackBar(content: Text('Please enter a valid target budget per day.')),
       );
       return;
     }
 
     if (_selectedItemIds.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please select at least one food item.')),
+        const SnackBar(content: Text('Please select at least one menu item.')),
       );
       return;
     }
@@ -301,7 +344,7 @@ class _OrderPlannerScreenState extends State<OrderPlannerScreen> {
     final total = _totalCost;
     if (total > targetCost) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Total cost exceeds target cost! Cannot save plan.')),
+        const SnackBar(content: Text('Total cost exceeds target budget! Cannot save game plan.')),
       );
       return;
     }
@@ -316,7 +359,7 @@ class _OrderPlannerScreenState extends State<OrderPlannerScreen> {
 
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Order plan saved successfully for $dateStr!')),
+      SnackBar(content: Text('Game plan saved successfully for $dateStr!')),
     );
 
     setState(() {
@@ -334,11 +377,10 @@ class _OrderPlannerScreenState extends State<OrderPlannerScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        title: const Text('Food 2 Go - Order Planner & Save'),
+        title: const Text("Don Cherry's - Game Plan & Budget"),
       ),
       body: _isLoading
-          ? const Center(child: CircularProgressIndicator())
+          ? const Center(child: CircularProgressIndicator(color: Colors.red))
           : Column(
               children: [
                 Padding(
@@ -353,8 +395,9 @@ class _OrderPlannerScreenState extends State<OrderPlannerScreen> {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text('Date: $dateStr', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                              Text('Date: $dateStr', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white)),
                               ElevatedButton.icon(
+                                style: ElevatedButton.styleFrom(backgroundColor: Colors.red.shade900, foregroundColor: Colors.white),
                                 onPressed: _pickDate,
                                 icon: const Icon(Icons.calendar_today, size: 16),
                                 label: const Text('Pick Date'),
@@ -366,9 +409,11 @@ class _OrderPlannerScreenState extends State<OrderPlannerScreen> {
                             controller: _targetCostController,
                             keyboardType: const TextInputType.numberWithOptions(decimal: true),
                             decoration: const InputDecoration(
-                              labelText: 'Target Cost Per Day (\$)',
+                              labelText: 'Target Budget Per Day (\$)',
+                              labelStyle: TextStyle(color: Colors.white70),
                               border: OutlineInputBorder(),
                             ),
+                            style: const TextStyle(color: Colors.white),
                             onChanged: (val) => setState(() {}),
                           ),
                           const SizedBox(height: 12),
@@ -380,13 +425,13 @@ class _OrderPlannerScreenState extends State<OrderPlannerScreen> {
                                 style: TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.bold,
-                                  color: isOverBudget ? Colors.red : Colors.green,
+                                  color: isOverBudget ? Colors.redAccent : Colors.greenAccent,
                                 ),
                               ),
                               if (targetCost > 0)
                                 Text(
                                   'Target: \$${targetCost.toStringAsFixed(2)}',
-                                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
                                 ),
                             ],
                           ),
@@ -394,8 +439,8 @@ class _OrderPlannerScreenState extends State<OrderPlannerScreen> {
                             const Padding(
                               padding: EdgeInsets.only(top: 6.0),
                               child: Text(
-                                'Warning: Total cost exceeds target cost!',
-                                style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold),
+                                'Warning: Total cost exceeds target budget!',
+                                style: TextStyle(color: Colors.redAccent, fontWeight: FontWeight.bold),
                               ),
                             ),
                         ],
@@ -407,7 +452,7 @@ class _OrderPlannerScreenState extends State<OrderPlannerScreen> {
                   padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
                   child: Align(
                     alignment: Alignment.centerLeft,
-                    child: Text('Select Food Items for Your Plan:', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                    child: Text('Select Menu Items for Your Game Plan:', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white70)),
                   ),
                 ),
                 Expanded(
@@ -418,8 +463,9 @@ class _OrderPlannerScreenState extends State<OrderPlannerScreen> {
                       final isSelected = item.id != null && _selectedItemIds.contains(item.id);
 
                       return CheckboxListTile(
-                        title: Text(item.name, style: const TextStyle(fontWeight: FontWeight.bold)),
-                        subtitle: Text('${item.category} - \$${item.price.toStringAsFixed(2)}'),
+                        activeColor: Colors.red,
+                        title: Text(item.name, style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white)),
+                        subtitle: Text('${item.category} - \$${item.price.toStringAsFixed(2)}', style: const TextStyle(color: Colors.white70)),
                         value: isSelected,
                         onChanged: (bool? value) {
                           setState(() {
@@ -427,7 +473,7 @@ class _OrderPlannerScreenState extends State<OrderPlannerScreen> {
                               final newTotal = total + item.price;
                               if (targetCost > 0 && newTotal > targetCost) {
                                 ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(content: Text('Cannot select item: exceeds target cost budget!')),
+                                  const SnackBar(content: Text('Cannot select item: exceeds target budget!')),
                                 );
                               } else {
                                 _selectedItemIds.add(item.id!);
@@ -446,12 +492,12 @@ class _OrderPlannerScreenState extends State<OrderPlannerScreen> {
                   child: SizedBox(
                     width: double.infinity,
                     child: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.deepOrange,
+                      backgroundColor: Colors.red.shade900,
                       foregroundColor: Colors.white,
                     ).wrap(
                       ElevatedButton(
                         onPressed: _saveOrderPlan,
-                        child: const Text('Save Order Plan', style: TextStyle(fontSize: 16)),
+                        child: const Text('Save Game Plan', style: TextStyle(fontSize: 16)),
                       ),
                     ),
                   ),
@@ -526,7 +572,8 @@ class _SavedPlansScreenState extends State<SavedPlansScreen> {
           final isOver = targetCost > 0 && currentTotal > targetCost;
 
           return AlertDialog(
-            title: Text('Edit Order Plan (${plan.date})'),
+            backgroundColor: const Color(0xFF1E1E1E),
+            title: Text('Edit Game Plan (${plan.date})', style: const TextStyle(color: Colors.redAccent)),
             content: SizedBox(
               width: double.maxFinite,
               child: Column(
@@ -535,13 +582,14 @@ class _SavedPlansScreenState extends State<SavedPlansScreen> {
                   TextField(
                     controller: targetCostController,
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                    decoration: const InputDecoration(labelText: 'Target Cost (\$)', border: OutlineInputBorder()),
+                    decoration: const InputDecoration(labelText: 'Target Budget (\$)', labelStyle: TextStyle(color: Colors.white70), border: OutlineInputBorder()),
+                    style: const TextStyle(color: Colors.white),
                     onChanged: (_) => setStateDialog(() {}),
                   ),
                   const SizedBox(height: 10),
-                  Text('Total: \$${currentTotal.toStringAsFixed(2)}', style: TextStyle(fontWeight: FontWeight.bold, color: isOver ? Colors.red : Colors.green)),
+                  Text('Total: \$${currentTotal.toStringAsFixed(2)}', style: TextStyle(fontWeight: FontWeight.bold, color: isOver ? Colors.redAccent : Colors.greenAccent)),
                   const SizedBox(height: 10),
-                  const Text('Select Food Items:', style: TextStyle(fontWeight: FontWeight.bold)),
+                  const Text('Select Menu Items:', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white70)),
                   const SizedBox(height: 6),
                   SizedBox(
                     height: 250,
@@ -553,15 +601,16 @@ class _SavedPlansScreenState extends State<SavedPlansScreen> {
                         final item = allFoodItems[index];
                         final isSelected = item.id != null && selectedIds.contains(item.id);
                         return CheckboxListTile(
-                          title: Text(item.name),
-                          subtitle: Text('\$${item.price.toStringAsFixed(2)}'),
+                          activeColor: Colors.red,
+                          title: Text(item.name, style: const TextStyle(color: Colors.white)),
+                          subtitle: Text('\$${item.price.toStringAsFixed(2)}', style: const TextStyle(color: Colors.white70)),
                           value: isSelected,
                           onChanged: (val) {
                             setStateDialog(() {
                               if (val == true) {
                                 if (targetCost > 0 && (currentTotal + item.price) > targetCost) {
                                   ScaffoldMessenger.of(dialogContext).showSnackBar(
-                                    const SnackBar(content: Text('Exceeds target cost!')),
+                                    const SnackBar(content: Text('Exceeds target budget!')),
                                   );
                                 } else {
                                   selectedIds.add(item.id!);
@@ -581,13 +630,14 @@ class _SavedPlansScreenState extends State<SavedPlansScreen> {
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(dialogContext),
-                child: const Text('Cancel'),
+                child: const Text('Cancel', style: TextStyle(color: Colors.grey)),
               ),
               ElevatedButton(
+                style: ElevatedButton.styleFrom(backgroundColor: Colors.red.shade800, foregroundColor: Colors.white),
                 onPressed: () async {
                   if (targetCost <= 0 || selectedIds.isEmpty || currentTotal > targetCost) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Invalid target cost or items exceed target cost.')),
+                      const SnackBar(content: Text('Invalid target budget or items exceed budget.')),
                     );
                     return;
                   }
@@ -623,6 +673,19 @@ class _SavedPlansScreenState extends State<SavedPlansScreen> {
       initialDate: _queryDate,
       firstDate: DateTime(2025),
       lastDate: DateTime(2030),
+      builder: (context, child) {
+        return Theme(
+          data: ThemeData.dark().copyWith(
+            colorScheme: ColorScheme.dark(
+              primary: Colors.red.shade800,
+              onPrimary: Colors.white,
+              surface: const Color(0xFF1E1E1E),
+              onSurface: Colors.white,
+            ),
+          ),
+          child: child!,
+        );
+      },
     );
     if (picked != null) {
       setState(() {
@@ -638,8 +701,7 @@ class _SavedPlansScreenState extends State<SavedPlansScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        title: const Text('Food 2 Go - Saved Plans & Query (#4)'),
+        title: const Text("Don Cherry's - Saved Matchups"),
       ),
       body: SingleChildScrollView(
         child: Padding(
@@ -655,13 +717,14 @@ class _SavedPlansScreenState extends State<SavedPlansScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('Query Order Plan by Date', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                      const Text('Query Matchup by Date', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white)),
                       const SizedBox(height: 10),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text('Date: $queryDateStr', style: const TextStyle(fontSize: 16)),
+                          Text('Date: $queryDateStr', style: const TextStyle(fontSize: 16, color: Colors.white70)),
                           ElevatedButton.icon(
+                            style: ElevatedButton.styleFrom(backgroundColor: Colors.red.shade900, foregroundColor: Colors.white),
                             onPressed: _pickQueryDate,
                             icon: const Icon(Icons.search, size: 16),
                             label: const Text('Select & Query'),
@@ -670,26 +733,26 @@ class _SavedPlansScreenState extends State<SavedPlansScreen> {
                       ),
                       const SizedBox(height: 10),
                       if (_hasQueried) ...[
-                        const Divider(),
+                        const Divider(color: Colors.grey),
                         if (_queriedPlan == null)
                           Text(
-                            'No order plan found for $queryDateStr.',
-                            style: const TextStyle(color: Colors.red, fontWeight: FontWeight.bold),
+                            'No game plan found for $queryDateStr.',
+                            style: const TextStyle(color: Colors.redAccent, fontWeight: FontWeight.bold),
                           )
                         else ...[
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text('Plan Found for ${_queriedPlan!.date}', style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.green)),
+                              Text('Matchup Found for ${_queriedPlan!.date}', style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.greenAccent)),
                               Row(
                                 children: [
                                   IconButton(
-                                    icon: const Icon(Icons.edit, color: Colors.blue),
+                                    icon: const Icon(Icons.edit, color: Colors.blueAccent),
                                     onPressed: () => _editPlanDialog(_queriedPlan!),
                                     tooltip: 'Edit Plan',
                                   ),
                                   IconButton(
-                                    icon: const Icon(Icons.delete, color: Colors.red),
+                                    icon: const Icon(Icons.delete, color: Colors.redAccent),
                                     onPressed: () => _deletePlan(_queriedPlan!.id!),
                                     tooltip: 'Delete Plan',
                                   ),
@@ -697,11 +760,11 @@ class _SavedPlansScreenState extends State<SavedPlansScreen> {
                               ),
                             ],
                           ),
-                          Text('Target Cost: \$${_queriedPlan!.targetCost.toStringAsFixed(2)}'),
-                          Text('Total Cost: \$${_queriedPlan!.totalCost.toStringAsFixed(2)}'),
+                          Text('Target Budget: \$${_queriedPlan!.targetCost.toStringAsFixed(2)}', style: const TextStyle(color: Colors.white70)),
+                          Text('Total Cost: \$${_queriedPlan!.totalCost.toStringAsFixed(2)}', style: const TextStyle(color: Colors.white70)),
                           const SizedBox(height: 6),
-                          const Text('Items:', style: TextStyle(fontWeight: FontWeight.bold)),
-                          ..._queriedPlan!.items.map((i) => Text('- ${i.name} (\$${i.price.toStringAsFixed(2)})')),
+                          const Text('Menu Items:', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white)),
+                          ..._queriedPlan!.items.map((i) => Text('- ${i.name} (\$${i.price.toStringAsFixed(2)})', style: const TextStyle(color: Colors.white70))),
                         ],
                       ],
                     ],
@@ -709,17 +772,17 @@ class _SavedPlansScreenState extends State<SavedPlansScreen> {
                 ),
               ),
               const SizedBox(height: 20),
-              const Text('All Saved Order Plans (Newest First)', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+              const Text('All Saved Game Plans (Newest First)', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white)),
               const SizedBox(height: 10),
               FutureBuilder<List<OrderPlan>>(
                 future: _allPlansFuture,
                 builder: (context, snapshot) {
                   if (snapshot.connectionState == ConnectionState.waiting) {
-                    return const Center(child: CircularProgressIndicator());
+                    return const Center(child: CircularProgressIndicator(color: Colors.red));
                   } else if (snapshot.hasError) {
-                    return Text('Error: ${snapshot.error}');
+                    return Text('Error: ${snapshot.error}', style: const TextStyle(color: Colors.red));
                   } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
-                    return const Text('No saved order plans found.');
+                    return const Text('No saved game plans found.', style: TextStyle(color: Colors.white70));
                   }
 
                   final plans = snapshot.data!;
@@ -733,17 +796,17 @@ class _SavedPlansScreenState extends State<SavedPlansScreen> {
                       return Card(
                         margin: const EdgeInsets.symmetric(vertical: 6),
                         child: ExpansionTile(
-                          title: Text('Date: ${plan.date}', style: const TextStyle(fontWeight: FontWeight.bold)),
-                          subtitle: Text('Target: \$${plan.targetCost.toStringAsFixed(2)} | Total: \$${plan.totalCost.toStringAsFixed(2)}'),
+                          title: Text('Date: ${plan.date}', style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white)),
+                          subtitle: Text('Budget: \$${plan.targetCost.toStringAsFixed(2)} | Total: \$${plan.totalCost.toStringAsFixed(2)}', style: const TextStyle(color: Colors.white70)),
                           trailing: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               IconButton(
-                                icon: const Icon(Icons.edit, color: Colors.blue),
+                                icon: const Icon(Icons.edit, color: Colors.blueAccent),
                                 onPressed: () => _editPlanDialog(plan),
                               ),
                               IconButton(
-                                icon: const Icon(Icons.delete, color: Colors.red),
+                                icon: const Icon(Icons.delete, color: Colors.redAccent),
                                 onPressed: () => _deletePlan(plan.id!),
                               ),
                             ],
@@ -754,9 +817,9 @@ class _SavedPlansScreenState extends State<SavedPlansScreen> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  const Text('Selected Items:', style: TextStyle(fontWeight: FontWeight.bold)),
+                                  const Text('Selected Menu Items:', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white)),
                                   const SizedBox(height: 4),
-                                  ...plan.items.map((i) => Text('• ${i.name} (${i.category}) - \$${i.price.toStringAsFixed(2)}')),
+                                  ...plan.items.map((i) => Text('• ${i.name} (${i.category}) - \$${i.price.toStringAsFixed(2)}', style: const TextStyle(color: Colors.white70))),
                                 ],
                               ),
                             ),
