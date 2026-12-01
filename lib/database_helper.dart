@@ -207,7 +207,7 @@ class DatabaseHelper {
     );
   }
 
-  // Feature #5: Add, Update, Delete Order Plans
+  // Feature #3 & #4 & #5: Order Plan CRUD & Query
   Future<int> saveOrderPlan(String date, double targetCost, double totalCost, List<FoodItem> selectedItems) async {
     final db = await instance.database;
     final planId = await db.insert('order_plans', {
@@ -246,6 +246,20 @@ class DatabaseHelper {
       });
     }
     return id;
+  }
+
+  Future<OrderPlan?> getOrderPlanByDate(String date) async {
+    final db = await instance.database;
+    final planResult = await db.query('order_plans', where: 'date = ?', whereArgs: [date]);
+    if (planResult.isEmpty) return null;
+
+    final planMap = planResult.first;
+    final planId = planMap['id'] as int;
+
+    final itemsResult = await db.query('order_plan_items', where: 'order_plan_id = ?', whereArgs: [planId]);
+    final items = itemsResult.map((m) => OrderPlanItem.fromMap(m)).toList();
+
+    return OrderPlan.fromMap(planMap, items);
   }
 
   Future<List<OrderPlan>> getAllOrderPlans() async {
